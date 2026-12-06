@@ -1,0 +1,344 @@
+/* ---------- Design tokens (colours and fonts) ---------- */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #55636f;
+  --line: #dbe2ea;
+  --accent: #1f4fd8;
+  --accent-ink: #ffffff;
+  --focus: #f5a524;
+  --code-bg: #101826;
+  --code-ink: #dbe6f5;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* Dark theme: used automatically if the device is in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e141b;
+    --surface: #151d27;
+    --ink: #e8eef5;
+    --muted: #9aa8b6;
+    --line: #263341;
+    --accent: #6f9bff;
+    --accent-ink: #0e141b;
+    --code-bg: #0a0f16;
+  }
+}
+
+/* ---------- Basic reset ---------- */
+* {
+  box-sizing: border-box;   /* padding and border stay inside the width */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 2.2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.7rem; margin: 0 0 0.5rem; }
+h3 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+
+a { color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+
+/* Visible outline when using the keyboard */
+a:focus, button:focus, input:focus, select:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout helpers ---------- */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section { padding: 48px 0; }
+.section-alt { background: var(--surface); }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.main-nav a {
+  margin-left: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.main-nav a:hover { color: var(--accent); }
+
+.menu-button {
+  display: none;            /* hidden on big screens */
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 2px solid var(--accent);
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-top: 8px;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 56px 0; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.lead { color: var(--muted); font-size: 1.1rem; }
+
+.code-card {
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+.code-title { margin: 0 0 8px; color: #7d8da3; }
+.code-card pre { margin: 0; white-space: pre-wrap; }
+.countdown { margin: 12px 0 0; color: #f5c46b; font-weight: 700; }
+
+/* ---------- Events ---------- */
+.event-list { margin-top: 16px; }
+
+.event {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.event-date {
+  min-width: 56px;
+  text-align: center;
+  font-weight: 700;
+}
+.event-date .day { font-size: 1.6rem; display: block; }
+.event-date .month { font-size: 0.9rem; color: var(--muted); }
+.event h3 { margin: 0 0 4px; }
+.event p { margin: 0 0 6px; }
+
+/* ---------- Table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+th, td {
+  border: 1px solid var(--line);
+  padding: 10px;
+  text-align: left;
+}
+th { background: var(--bg); }
+
+/* ---------- Resources ---------- */
+.filter-row { margin: 16px 0; }
+.filter-btn {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 6px 14px;
+  margin: 0 6px 6px 0;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.resource-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.resource span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Cards (projects) ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+.card h3 { margin-top: 0; }
+.tech { color: var(--muted); font-size: 0.9rem; margin-bottom: 0; }
+
+/* ---------- Gallery ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; border-radius: 8px; display: block; }
+.gallery figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+/* Placeholder boxes (remove when you add real photos) */
+.photo { height: 160px; border-radius: 8px; }
+.p1 { background: linear-gradient(135deg, #1f4fd8, #6f9bff); }
+.p2 { background: linear-gradient(135deg, #0f766e, #5eead4); }
+.p3 { background: linear-gradient(135deg, #7c3aed, #c4b5fd); }
+.p4 { background: linear-gradient(135deg, #b45309, #fcd34d); }
+.p5 { background: linear-gradient(135deg, #be185d, #f9a8d4); }
+.p6 { background: linear-gradient(135deg, #334155, #94a3b8); }
+
+/* ---------- Join form ---------- */
+.join-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+}
+
+.field { margin-bottom: 16px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+input.invalid, select.invalid { border-color: #d93025; }
+
+.error { color: #d93025; font-size: 0.9rem; display: block; min-height: 1.2em; }
+.form-message { font-weight: 600; margin-top: 12px; }
+.form-message.success { color: #1e8e3e; }
+
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  align-self: start;
+}
+.contact-box h3 { margin-top: 0; }
+
+/* ---------- FAQ ---------- */
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 0;
+  cursor: pointer;
+}
+.faq-answer {
+  display: none;            /* hidden until clicked */
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+.faq-item.open .faq-answer { display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive rules ---------- */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .card-grid, .gallery, .resource-list { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .join-grid { grid-template-columns: 1fr; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  h1 { font-size: 1.7rem; }
+  .card-grid, .gallery, .resource-list { grid-template-columns: 1fr; }
+
+  .menu-button { display: block; }
+
+  .main-nav {
+    display: none;          /* hidden until the menu button is pressed */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 16px;
+  }
+  .main-nav.open { display: block; }
+  .main-nav a { display: block; margin: 0; padding: 10px 0; }
+
+  table, th, td { font-size: 0.9rem; }
+}
