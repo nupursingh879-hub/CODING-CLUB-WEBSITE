@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Coding Club: events, learning resources, member projects and a simple way to join, all in one place.">
+  <title>Coding Club</title>
+  <!-- All styles are in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER AND NAVIGATION ========== -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="#home" class="logo">Coding<span>Club</span></a>
+
+      <!-- This button is only visible on small screens -->
+      <button id="menu-button" class="menu-button" aria-label="Open menu">Menu</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main">
+        <a href="#events">Events</a>
+        <a href="#resources">Resources</a>
+        <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#join">Join</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HOME ========== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Learn to code with people who started where you did.</h1>
+          <p class="lead">Events, notes from past workshops, member projects and one simple way to join. Everything the club does, in one place.</p>
+          <a href="#join" class="btn">Join the club</a>
+          <a href="#events" class="btn btn-outline">See upcoming events</a>
+        </div>
+
+        <!-- Next event card. JavaScript fills in the details. -->
+        <div class="code-card">
+          <p class="code-title">next-event.js</p>
+          <pre id="next-event-box">Loading...</pre>
+          <p id="countdown" class="countdown"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EVENTS ========== -->
+    <section id="events" class="section">
+      <div class="container">
+        <h2>Upcoming events</h2>
+        <p class="muted">Pick an event and register in one step. Dates are updated here first.</p>
+
+        <!-- JavaScript creates the event cards inside this box -->
+        <div id="event-list" class="event-list"></div>
+
+        <h3>Event timetable</h3>
+        <table>
+          <caption>Club events at a glance</caption>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Event</th>
+              <th>Level</th>
+              <th>Place</th>
+            </tr>
+          </thead>
+          <tbody id="timetable-body">
+            <!-- rows are added by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ========== RESOURCES ========== -->
+    <section id="resources" class="section section-alt">
+      <div class="container">
+        <h2>Learning resources</h2>
+        <p class="muted">Notes and slides from past workshops, sorted by where you are right now.</p>
+
+        <!-- Filter buttons -->
+        <div class="filter-row">
+          <button class="filter-btn active" data-level="all">All</button>
+          <button class="filter-btn" data-level="start">Start here</button>
+          <button class="filter-btn" data-level="build">Build skills</button>
+          <button class="filter-btn" data-level="further">Go further</button>
+        </div>
+
+        <ul class="resource-list">
+          <li class="resource" data-level="start"><a href="#">How the web works</a><span>Slides, 15 min read</span></li>
+          <li class="resource" data-level="start"><a href="#">Set up VS Code</a><span>Step-by-step guide</span></li>
+          <li class="resource" data-level="start"><a href="#">First web page</a><span>Workshop notes</span></li>
+          <li class="resource" data-level="build"><a href="#">CSS layout with Flexbox</a><span>Workshop notes</span></li>
+          <li class="resource" data-level="build"><a href="#">JavaScript basics</a><span>Practice sheet</span></li>
+          <li class="resource" data-level="build"><a href="#">Git cheat sheet</a><span>One page</span></li>
+          <li class="resource" data-level="further"><a href="#">Intro to APIs</a><span>Workshop notes</span></li>
+          <li class="resource" data-level="further"><a href="#">Hackathon checklist</a><span>Plan, build, present</span></li>
+          <li class="resource" data-level="further"><a href="#">Open-source for beginners</a><span>Reading list</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Member projects</h2>
+        <p class="muted">Things our members have built. Yours could be next.</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>Study Planner</h3>
+            <p>A weekly timetable that reminds you of deadlines.</p>
+            <p class="tech">HTML, CSS, JavaScript</p>
+          </article>
+          <article class="card">
+            <h3>Campus Notes Hub</h3>
+            <p>A shared place for class notes, searchable by subject.</p>
+            <p class="tech">HTML, CSS, JavaScript</p>
+          </article>
+          <article class="card">
+            <h3>Quiz Arena</h3>
+            <p>A timed quiz game used at club events.</p>
+            <p class="tech">JavaScript</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <h2>Club gallery</h2>
+        <p class="muted">Moments from our workshops and meetups.</p>
+
+        <div class="gallery">
+          <!--
+            TO USE YOUR OWN PHOTOS:
+            1. Put the photos in a folder named "images".
+            2. Replace each <div class="photo ..."> line with:
+               <figure><img src="images/photo1.jpg" alt="Describe the photo"><figcaption>Caption</figcaption></figure>
+          -->
+          <figure><div class="photo p1" role="img" aria-label="Placeholder for workshop photo"></div><figcaption>HTML workshop</figcaption></figure>
+          <figure><div class="photo p2" role="img" aria-label="Placeholder for hackathon photo"></div><figcaption>Hackathon team</figcaption></figure>
+          <figure><div class="photo p3" role="img" aria-label="Placeholder for lab session photo"></div><figcaption>Computer Lab 2</figcaption></figure>
+          <figure><div class="photo p4" role="img" aria-label="Placeholder for quiz photo"></div><figcaption>Quiz Arena night</figcaption></figure>
+          <figure><div class="photo p5" role="img" aria-label="Placeholder for demo day photo"></div><figcaption>Project demo day</figcaption></figure>
+          <figure><div class="photo p6" role="img" aria-label="Placeholder for group photo"></div><figcaption>Club members</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== JOIN / CONTACT ========== -->
+    <section id="join" class="section">
+      <div class="container join-grid">
+
+        <div>
+          <h2>Join the club</h2>
+          <p class="muted">It takes about a minute. Choose an event too if you want a seat saved.</p>
+
+          <form id="join-form" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Your name">
+              <span class="error" id="name-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com">
+              <span class="error" id="email-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="erp">ERP ID</label>
+              <input type="text" id="erp" name="erp" placeholder="0261CSAI280">
+              <span class="error" id="erp-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="year">Year</label>
+              <select id="year" name="year">
+                <option value="">Choose your year</option>
+                <option>1st year</option>
+                <option>2nd year</option>
+                <option>3rd year</option>
+                <option>4th year</option>
+              </select>
+              <span class="error" id="year-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="event-choice">Event (optional)</label>
+              <select id="event-choice" name="event-choice">
+                <option value="">No event</option>
+                <!-- options are added by JavaScript -->
+              </select>
+            </div>
+
+            <button type="submit" class="btn">Send</button>
+            <p id="form-message" class="form-message" role="status"></p>
+          </form>
+        </div>
+
+        <div class="contact-box">
+          <h3>Contact</h3>
+          <p>Email: codingclub@example.com</p>
+          <p>Place: Computer Lab 2</p>
+          <p>Time: Saturdays, 2:00 pm</p>
+          <p class="muted small">This form only checks your details. Nothing is saved on a server.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <h2>Questions beginners ask</h2>
+
+        <div class="faq-item">
+          <button class="faq-question">Do I need to know coding already?</button>
+          <p class="faq-answer">No. Most of our events start from zero.</p>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does it cost anything?</button>
+          <p class="faq-answer">No. The club and all its events are free.</p>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">What should I bring to an event?</button>
+          <p class="faq-answer">Just yourself. Computer Lab 2 has computers; you can also bring your own laptop.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Coding Club, NIET Greater Noida. Built for Web Designing (DCSE0152).</p>
+    </div>
+  </footer>
+
+  <!-- All JavaScript is in script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
